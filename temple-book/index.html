@@ -136,6 +136,10 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation}
  .strip b{font-size:13.500px}.strip a{font-size:12.500px}
 }
 @media(max-height:520px){:root{--top:0px;--bot:52px}.strip{display:none}}
+/* no copying, saving or printing from the book */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}
+.read img{pointer-events:none}
+@media print{html,body{height:auto;overflow:visible}body>*{display:none!important}body::after{content:"This book can be read online only. Compiled by Luv Kapruwan.";font:18px Mukta,sans-serif}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -261,6 +265,8 @@ $("rt").onclick=e=>{const a=e.target.closest("a[data-p]");if(a)jump(+a.dataset.p
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set("lang",lang);fill()});
 const f=x=>{fs=Math.min(1.9,Math.max(.8,+(fs*x).toFixed(2)));store.set("fs",fs);fill()};$("fp").onclick=()=>f(1.12);$("fm").onclick=()=>f(1/1.12);
 
+for(const t of["contextmenu","copy","cut","dragstart","selectstart"])document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest("input")))e.preventDefault()});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(e.key))e.preventDefault()},true);
 function hideHint(){$("hint").hidden=true}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!busy){size();show()}},120)});
 addEventListener("hashchange",()=>{const m=location.hash.match(/^#p(\d+)/);if(m&&+m[1]+1!=k)jump(+m[1]+1,0)});
